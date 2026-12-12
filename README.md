@@ -1,27 +1,16 @@
-# Telegram Store Bot
+# YASINE STORE
+Telegram digital store bot (Webhook / Render Web Service).
 
-بوت متجر رقمي بسيط وآمن باستخدام Python و aiogram.
+Build command: `pip install -r requirements.txt`
+Start command: `python bot.py`
 
-## الميزات
-- رصيد المستخدم.
-- رابط إحالة ومكافأة 0.005 نقطة للمستخدم الجديد المؤهل.
-- شحن 70 Telegram Stars مقابل 0.5 نقطة بعد تأكيد Telegram للدفع.
-- قاعدة بيانات SQLite.
-- أمر `/admin` لإحصائيات الأدمن.
+Required Render environment variables:
+- `BOT_TOKEN`: token from @BotFather
+- `ADMIN_ID`: your numeric Telegram user ID (not username)
+- `WEBHOOK_SECRET`: long random secret
+Optional:
+- `SUPPORT_USERNAME`: defaults to `hway97ab`
 
-## النشر على Render
-1. ارفع الملفات إلى مستودع GitHub.
-2. في Render اختر New + ثم Background Worker.
-3. اختر المستودع.
-4. Build Command: `pip install -r requirements.txt`
-5. Start Command: `python bot.py`
-6. أضف Environment Variable:
-   - `BOT_TOKEN` = توكن البوت من @BotFather
-   - `ADMIN_USERNAME` = `hway97ab`
-7. انشر الخدمة.
+Features: Arabic storefront, lawful digital product categories, wallet, referral links, Telegram Stars invoice (70 XTR credits 0.5 points after successful payment), recent top-up history, admin stats.
 
-## ملاحظات
-- لا تضع Bot Token داخل ملفات GitHub أو ترسله لأي شخص.
-- استخدم قرصاً دائماً أو قاعدة بيانات مُدارة إذا أردت ضمان بقاء SQLite بين عمليات إعادة النشر؛ نظام ملفات العامل قد لا يكون دائماً.
-- مكافأة الإحالة تُمنح مرة واحدة عند تسجيل مستخدم جديد عبر رابط الإحالة. أضف إجراءات مكافحة إساءة الاستخدام قبل فتح المتجر للجمهور.
-- استخدمه لبيع منتجات رقمية مشروعة فقط، وليس للحسابات المزيفة أو أرقام السبام أو الاحتيال.
+Important: free Render services may sleep. SQLite on an ephemeral filesystem can be lost on redeploy/restart; configure persistent storage or managed PostgreSQL before relying on real balances. Referral rewards are granted once for each newly registered account; add anti-abuse checks before public launch. Only offer lawful digital goods and services.
